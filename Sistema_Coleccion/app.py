@@ -26,14 +26,8 @@ HEADERS_WEB = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
 
-def obtener_puerto_libre(puerto_inicial=5050):
-    puerto = puerto_inicial
-    while puerto < 5150:
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-            if s.connect_ex(('127.0.0.1', puerto)) != 0:
-                return puerto
-        puerto += 1
-    return 5050
+def obtener_puerto_libre(puerto_inicial=49215):
+    return 49215
 
 def init_db():
     conn = sqlite3.connect(DB_FILE)
